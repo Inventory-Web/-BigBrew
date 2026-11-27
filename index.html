@@ -6,6 +6,11 @@
 
     <title>BigBrew Inventory System</title>
 
+    <!-- Friendly rounded font (falls back to the system font if offline) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Patrick+Hand&display=swap" rel="stylesheet">
+
     <!-- Main stylesheet -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -16,23 +21,23 @@
     <section class="login-screen" id="loginScreen">
         <form class="login-card" id="loginForm">
             <div class="login-brand-mark">BB</div>
-            <p class="login-eyebrow">BIGBREW INVENTORY</p>
-            <h1>Welcome back</h1>
-            <p class="login-description">Sign in to manage your cafe inventory.</p>
+            <p class="login-eyebrow">BigBrew inventory</p>
+            <h1>Hey hey, you're back!</h1>
+            <p class="login-description">Pop in your details and let's peek at the stock.</p>
             <label for="loginEmail">Email</label>
             <input id="loginEmail" type="email" placeholder="admin@bigbrew.com" autocomplete="username" required>
             <label for="loginPassword">Password</label>
             <input id="loginPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required>
             <p class="login-error" id="loginError" role="alert"></p>
-            <button class="primary-button login-submit" type="submit">Sign in</button>
-            <div class="demo-login"><strong>Prototype demo account</strong><span>Email: admin@bigbrew.com</span><span>Password: BigBrew123</span></div>
-            <p class="login-footnote">Prototype only — authentication is not secured by a server.</p>
+            <button class="primary-button login-submit" type="submit">Let's go</button>
+            <div class="demo-login"><strong>Demo account (just for trying things out)</strong><span>Email: admin@bigbrew.com</span><span>Password: BigBrew123</span></div>
+            <p class="login-footnote">Heads up: this is only a prototype, so the login isn't really secure.</p>
         </form>
     </section>
 
 
     <!-- =========================================================
-         SIDEBAR
+         NAVIGATION BAR
     ========================================================== -->
     <aside class="sidebar" id="sidebar">
 
@@ -41,44 +46,37 @@
 
             <div>
                 <h1>BigBrew</h1>
-                <p>Inventory Workspace</p>
+                <p>our little stock room</p>
             </div>
         </div>
 
         <nav class="navigation">
 
             <button class="nav-button active" data-page="dashboard">
-                <span>📊</span>
                 <span>Dashboard</span>
             </button>
 
             <button class="nav-button" data-page="inventory">
-                <span>📦</span>
                 <span>Inventory</span>
             </button>
 
             <button class="nav-button" data-page="movements">
-                <span>🔄</span>
                 <span>Stock Movements</span>
             </button>
 
             <button class="nav-button" data-page="alerts">
-                <span>🔔</span>
                 <span>Alerts</span>
             </button>
 
             <button class="nav-button" data-page="forecast">
-                <span>🤖</span>
                 <span>AI Forecast</span>
             </button>
 
             <button class="nav-button" data-page="reports">
-                <span>📈</span>
                 <span>Reports</span>
             </button>
 
             <button class="nav-button" data-page="settings">
-                <span>⚙️</span>
                 <span>Settings</span>
             </button>
 
@@ -102,9 +100,8 @@
         <!-- TOP HEADER -->
         <header class="top-header">
 
-            <button class="mobile-menu-button" id="mobileMenuButton">
-                ☰
-            </button>
+            <!-- Hidden in the top-bar layout; kept so script.js can still find it -->
+            <button class="mobile-menu-button" id="mobileMenuButton" type="button" aria-label="Menu"></button>
 
             <div>
                 <h2 id="pageTitle">Dashboard</h2>
@@ -115,8 +112,8 @@
 
                 <button class="theme-toggle" id="themeButton" type="button"
                     title="Switch to dark mode" aria-label="Switch to dark mode" aria-pressed="false"
-                    onclick="(function(){var dark=document.body.classList.toggle('dark-mode');document.documentElement.setAttribute('data-theme',dark?'dark':'light');try{localStorage.setItem('bigbrew_theme',dark?'dark':'light')}catch(e){}var icon=this.querySelector('.theme-toggle-icon');var label=this.querySelector('.theme-toggle-label');if(icon)icon.textContent=dark?'☀':'☾';if(label)label.textContent=dark?'Light mode':'Dark mode';this.title=dark?'Switch to light mode':'Switch to dark mode';this.setAttribute('aria-label',this.title);this.setAttribute('aria-pressed',String(dark));}).call(this)">
-                    <span class="theme-toggle-icon" id="themeIcon" aria-hidden="true">☾</span>
+                    onclick="(function(){var dark=document.body.classList.toggle('dark-mode');document.documentElement.setAttribute('data-theme',dark?'dark':'light');try{localStorage.setItem('bigbrew_theme',dark?'dark':'light')}catch(e){}var label=this.querySelector('.theme-toggle-label');if(label)label.textContent=dark?'Light mode':'Dark mode';this.title=dark?'Switch to light mode':'Switch to dark mode';this.setAttribute('aria-label',this.title);this.setAttribute('aria-pressed',String(dark));}).call(this)">
+                    <span class="theme-toggle-icon" id="themeIcon" hidden></span>
                     <span class="theme-toggle-label">Dark mode</span>
                 </button>
 
@@ -128,7 +125,7 @@
                         <small>Inventory Manager</small>
                     </div>
                 </div>
-                <button class="logout-button" id="logoutButton" type="button">Log out</button>
+                <button class="logout-button" id="logoutButton" type="button">See ya</button>
 
             </div>
 
@@ -148,12 +145,12 @@
 
                 <div class="page-heading">
                     <div>
-                        <h3>Good morning! 👋</h3>
-                        <p>Here is what's happening with your inventory today.</p>
+                        <h3>Morning, boss!</h3>
+                        <p>Here's how the shelves are looking today.</p>
                     </div>
 
                     <button class="primary-button" id="dashboardStockButton">
-                        + Record Stock
+                        + Log some stock
                     </button>
                 </div>
 
@@ -162,8 +159,6 @@
                 <div class="stats-grid">
 
                     <div class="stat-card">
-                        <div class="stat-icon purple">📦</div>
-
                         <div>
                             <p>Total Items</p>
                             <h3 id="totalItems">0</h3>
@@ -171,36 +166,27 @@
                         </div>
                     </div>
 
-
                     <div class="stat-card">
-                        <div class="stat-icon orange">⚠️</div>
-
                         <div>
                             <p>Low Stock</p>
                             <h3 id="lowStockItems">0</h3>
-                            <span class="stat-description">Need attention</span>
+                            <span class="stat-description">Running low</span>
                         </div>
                     </div>
 
-
                     <div class="stat-card">
-                        <div class="stat-icon red">🚨</div>
-
                         <div>
                             <p>Out of Stock</p>
                             <h3 id="outOfStockItems">0</h3>
-                            <span class="stat-description">Currently unavailable</span>
+                            <span class="stat-description">All gone</span>
                         </div>
                     </div>
 
-
                     <div class="stat-card">
-                        <div class="stat-icon green">🤖</div>
-
                         <div>
                             <p>AI Alerts</p>
                             <h3 id="aiAlertCount">0</h3>
-                            <span class="stat-description">Unusual activity detected</span>
+                            <span class="stat-description">Something looks off</span>
                         </div>
                     </div>
 
@@ -257,12 +243,10 @@
                 <!-- AI INSIGHT -->
                 <div class="ai-banner">
 
-                    <div class="ai-banner-icon">🤖</div>
-
                     <div class="ai-banner-content">
-                        <h3>AI Inventory Insight</h3>
+                        <h3>The robot has thoughts</h3>
                         <p id="dashboardAIMessage">
-                            Loading inventory analysis...
+                            Taking a look at your stock...
                         </p>
                     </div>
 
@@ -285,7 +269,7 @@
 
                     <div>
                         <h3>Inventory</h3>
-                        <p>Manage and monitor your ingredients.</p>
+                        <p>Everything in the stock room, all in one place.</p>
                     </div>
 
                     <button class="primary-button" id="inventoryAddButton">
@@ -299,11 +283,10 @@
                 <div class="toolbar">
 
                     <div class="search-box">
-                        <span>🔍</span>
                         <input
                             type="text"
                             id="inventorySearch"
-                            placeholder="Search ingredients..."
+                            placeholder="Looking for something?"
                         >
                     </div>
 
@@ -369,11 +352,11 @@
 
                     <div>
                         <h3>Stock Movements</h3>
-                        <p>History of stock in and stock out.</p>
+                        <p>What came in and what went out.</p>
                     </div>
 
                     <button class="primary-button" id="movementAddButton">
-                        + Record Movement
+                        + Log a movement
                     </button>
 
                 </div>
@@ -419,7 +402,7 @@
 
                     <div>
                         <h3>Alerts</h3>
-                        <p>Inventory issues that need your attention.</p>
+                        <p>Things worth keeping an eye on.</p>
                     </div>
 
                 </div>
@@ -441,11 +424,11 @@
 
                     <div>
                         <h3>AI Usage Forecast</h3>
-                        <p>Estimated future usage based on recorded stock movements.</p>
+                        <p>A rough guess at what you'll use next, based on what you've logged.</p>
                     </div>
 
                     <button class="secondary-button" id="refreshForecastButton">
-                        🔄 Refresh Analysis
+                        Refresh Analysis
                     </button>
 
                 </div>
@@ -455,13 +438,11 @@
                 <div class="forecast-summary">
 
                     <div class="forecast-info">
-                        <span class="large-icon">🤖</span>
-
                         <div>
-                            <h3>Inventory Intelligence</h3>
+                            <h3>Crystal ball (kind of)</h3>
                             <p>
-                                The system analyzes previous usage and estimates
-                                when ingredients may run low.
+                                Looks at what you've used before and guesses
+                                when stuff might run out.
                             </p>
                         </div>
                     </div>
@@ -524,7 +505,7 @@
 
                     <div>
                         <h3>Reports</h3>
-                        <p>View a simple summary of inventory performance.</p>
+                        <p>A simple look at how things are going.</p>
                     </div>
 
                     <button class="primary-button" id="generateReportButton">
@@ -537,25 +518,21 @@
                 <div class="report-grid">
 
                     <div class="report-card">
-                        <span>📦</span>
                         <p>Total Ingredients</p>
                         <h3 id="reportTotalItems">0</h3>
                     </div>
 
                     <div class="report-card">
-                        <span>🔄</span>
                         <p>Total Movements</p>
                         <h3 id="reportTotalMovements">0</h3>
                     </div>
 
                     <div class="report-card">
-                        <span>⚠️</span>
                         <p>Low Stock Items</p>
                         <h3 id="reportLowStock">0</h3>
                     </div>
 
                     <div class="report-card">
-                        <span>🤖</span>
                         <p>AI Alerts</p>
                         <h3 id="reportAIAlerts">0</h3>
                     </div>
@@ -574,9 +551,8 @@
 
                     <div id="reportContent">
                         <div class="empty-state">
-                            <span>📊</span>
-                            <h3>No report yet</h3>
-                            <p>Click "Generate Report" to create a summary.</p>
+                            <h3>Nothing here yet</h3>
+                            <p>Hit "Generate Report" and we'll put one together.</p>
                         </div>
                     </div>
 
@@ -595,7 +571,7 @@
 
                     <div>
                         <h3>Settings</h3>
-                        <p>Customize the inventory system.</p>
+                        <p>Make it work the way you like.</p>
                     </div>
 
                 </div>
@@ -606,8 +582,6 @@
                     <div class="panel settings-card">
 
                         <div class="settings-title">
-                            <span>🏪</span>
-
                             <div>
                                 <h3>System Information</h3>
                                 <p>Basic application settings</p>
@@ -645,8 +619,6 @@
                     <div class="panel settings-card">
 
                         <div class="settings-title">
-                            <span>⚠️</span>
-
                             <div>
                                 <h3>Inventory Rules</h3>
                                 <p>Configure stock detection</p>
@@ -699,12 +671,12 @@
             <div class="modal-header">
 
                 <div>
-                    <h3>Record Stock Movement</h3>
-                    <p>Add or remove inventory.</p>
+                    <h3>Log a stock movement</h3>
+                    <p>Something came in or went out? Note it here.</p>
                 </div>
 
-                <button class="close-button" id="closeStockModal">
-                    ×
+                <button class="close-button" id="closeStockModal" type="button">
+                    Close
                 </button>
 
             </div>
@@ -779,7 +751,7 @@
 
 
                 <div id="unitValidationMessage" class="validation-message">
-                    Select an ingredient and enter a quantity.
+                    Pick an ingredient and enter how much.
                 </div>
 
 
@@ -825,7 +797,7 @@
                     <textarea
                         id="movementNotes"
                         rows="3"
-                        placeholder="Optional notes..."
+                        placeholder="Anything worth remembering? (optional)"
                     ></textarea>
 
                 </div>
@@ -859,7 +831,8 @@
 
     <!-- Toast notification -->
     <div class="toast" id="toast">
-        <span id="toastIcon">✓</span>
+        <!-- Kept (hidden) so script.js can still find it -->
+        <span id="toastIcon" hidden></span>
         <span id="toastMessage">Saved successfully.</span>
     </div>
 
